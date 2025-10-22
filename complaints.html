@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Dashboard</title>
+  <link rel="stylesheet" href="complaint.css">
+  <script type="module" src="complaints.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>College Complaint System</h1>
+    <p id="welcomeUser"></p>
+
+    <!-- Tabs -->
+    <div class="tab-box">
+      <button class="tab active" id="submitTab">Submit Complaint</button>
+      <button class="tab" id="yourComplaintsTab">Your Complaints</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <!-- Submit Complaint Section -->
+    <div id="submitSection" class="tab-section active">
+      <h2>Submit a Complaint</h2>
+      <form id="complaintForm">
+        <input type="text" id="studentName" placeholder="Your Full Name" required>
+        <input type="text" id="studentDept" placeholder="Department" required>
+        <input type="text" id="issueTitle" placeholder="Issue Title" required>
+        <textarea id="issueDescription" placeholder="Describe your issue..." required></textarea>
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </div>
+
+    <!-- Your Complaints Section -->
+    <div id="yourComplaintsSection" class="tab-section">
+      <h2>Your Complaints</h2>
+
+      <!-- 🔍 Search Section -->
+  <div class="search-container">
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Search complaints..." 
+    />
+    <button id="searchBtn">Search</button>
+  </div>
+      <table id="complaintsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Tab switching logic
+    const submitTab = document.getElementById('submitTab');
+    const yourComplaintsTab = document.getElementById('yourComplaintsTab');
+    const submitSection = document.getElementById('submitSection');
+    const yourComplaintsSection = document.getElementById('yourComplaintsSection');
+
+    submitTab.addEventListener('click', () => {
+      submitTab.classList.add('active');
+      yourComplaintsTab.classList.remove('active');
+      submitSection.classList.add('active');
+      yourComplaintsSection.classList.remove('active');
+    });
+
+    yourComplaintsTab.addEventListener('click', () => {
+      yourComplaintsTab.classList.add('active');
+      submitTab.classList.remove('active');
+      yourComplaintsSection.classList.add('active');
+      submitSection.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
